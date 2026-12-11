@@ -5,12 +5,12 @@
 Summary:	Netflow processing tools
 Summary(pl.UTF-8):	Narzędzia do przetwarzania ruchu sieciowego
 Name:		nfdump
-Version:	1.7.7
-Release:	2
+Version:	1.7.10
+Release:	1
 License:	BSD
 Group:		Applications
 Source0:	https://github.com/phaag/nfdump/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	9a11af046f10519c6f65772fead19d1e
+# Source0-md5:	c4520ff9b0071192221408920dae88ce
 Source1:	http://www.ripe.net/ripe/meetings/ripe-50/presentations/ripe50-plenary-tue-nfsen-%{name}.pdf
 # Source1-md5:	6240259f9e54bc78894e99ea1deef776
 URL:		https://github.com/phaag/nfdump
@@ -101,6 +101,7 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS ChangeLog LICENSE README
+%attr(755,root,root) %{_bindir}/geolookup
 %attr(755,root,root) %{_bindir}/nfanon
 %attr(755,root,root) %{_bindir}/nfcapd
 %attr(755,root,root) %{_bindir}/nfdump
@@ -108,7 +109,11 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/nfpcapd
 %attr(755,root,root) %{_bindir}/nfreplay
 %attr(755,root,root) %{_bindir}/sfcapd
+%attr(755,root,root) %{_bindir}/torlookup
+%attr(755,root,root) %{_bindir}/updateGeoDB.sh
+%attr(755,root,root) %{_bindir}/updateTorDB.sh
 %config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/nfdump.conf
+%{_mandir}/man1/geolookup.1.*
 %{_mandir}/man1/nfanon.1*
 %{_mandir}/man1/nfcapd.1*
 %{_mandir}/man1/nfdump.1*
@@ -116,6 +121,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man1/nfpcapd.1*
 %{_mandir}/man1/nfreplay.1*
 %{_mandir}/man1/sfcapd.1*
+%{_mandir}/man1/torlookup.1.*
 
 %files libs
 %defattr(644,root,root,755)
